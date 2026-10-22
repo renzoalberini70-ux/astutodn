@@ -6,3 +6,8 @@
 [build.environment]
   NODE_VERSION = "20"
   NEXT_TELEMETRY_DISABLED = "1"
+
+# Activa el "Next.js Runtime" de Netlify (páginas, imágenes y reenvío de /api).
+# Sin esto Netlify publica la carpeta .next como archivos sueltos y todo da "Page not found".
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
