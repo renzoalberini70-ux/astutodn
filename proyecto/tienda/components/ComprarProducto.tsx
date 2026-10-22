@@ -21,7 +21,12 @@ export default function ComprarProducto({ p, onColor, alAgregar }: {
   const [error, setError] = useState('');
   const [sacudir, setSacudir] = useState(0);
 
-  useEffect(() => { setColorId(colorInicial(p)?.id ?? null); setTalle(null); setCantidad(1); setError(''); }, [p]);
+  // Accesorios: solo se muestran los talles que realmente tiene (ej. gorra = "Único"), y si hay uno solo se elige solo
+  const accesorio = p.categoriaSlug === 'accesorios';
+  const talles = useMemo(() => (accesorio ? p.talles.filter((t) => p.colores.some((c) => (c.stock[t] ?? 0) > 0)) : p.talles), [p, accesorio]);
+  const talleUnico = accesorio && talles.length === 1 ? talles[0] : null;
+
+  useEffect(() => { setColorId(colorInicial(p)?.id ?? null); setTalle(talleUnico); setCantidad(1); setError(''); }, [p, talleUnico]);
 
   const color = useMemo(() => p.colores.find((c) => c.id === colorId) ?? colorInicial(p), [p, colorId]);
   useEffect(() => { if (color) onColor?.(color); }, [color, onColor]);
@@ -62,7 +67,7 @@ export default function ComprarProducto({ p, onColor, alAgregar }: {
         <>
           <div>
             <div key={sacudir} className={`flex flex-wrap gap-1.5 ${sacudir ? 'animate-[sacudir_.45s]' : ''}`}>
-              {p.talles.map((t) => (
+              {talles.map((t) => (
                 <button key={t} className="talle h-12 min-w-[54px]" aria-pressed={talle === t} disabled={(color.stock[t] ?? 0) <= 0}
                   aria-label={(color.stock[t] ?? 0) <= 0 ? `Talle ${t} sin stock` : `Talle ${t}`}
                   onClick={() => { setTalle(t); setCantidad(1); setError(''); }}>{t}</button>
