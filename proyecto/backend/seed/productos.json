@@ -1,0 +1,1158 @@
+[
+  {
+    "nombre": "Chomba Texturada Contraste",
+    "categoria": "Chombas",
+    "precio": 39900,
+    "precioOferta": null,
+    "fecha": "2026-10-16",
+    "destacado": true,
+    "descripcion": "Tejido con relieve y vivos blancos en cuello y mangas. Nuevas chombas con toda la facha para levantar cualquier outfit.",
+    "detalles": [
+      "Tejido texturado con relieve",
+      "Cuello y puños con vivo en contraste",
+      "Calce regular"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "chomba-texturada.jpg",
+            "encuadre": "50% 35%"
+          },
+          {
+            "archivo": "chomba-texturada-mesa.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 3,
+          "L": 0,
+          "XL": 1,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Chomba Rib",
+    "categoria": "Chombas",
+    "precio": 36900,
+    "precioOferta": null,
+    "fecha": "2026-10-16",
+    "destacado": false,
+    "descripcion": "Un tono neutro, un diseño versátil. Cuello abierto sin botones y tejido acanalado.",
+    "detalles": [
+      "Tejido acanalado liviano",
+      "Cuello abierto",
+      "Calce regular"
+    ],
+    "colores": [
+      {
+        "nombre": "Beige",
+        "hex": "#B8AC98",
+        "familia": "beige",
+        "fotos": [
+          {
+            "archivo": "chomba-beige.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 0,
+          "L": 6,
+          "XL": 4,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Negro",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "chomba-negra.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 5,
+          "L": 4,
+          "XL": 0,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Frizado GU",
+    "categoria": "Buzos",
+    "precio": 58900,
+    "precioOferta": null,
+    "fecha": "2026-08-07",
+    "destacado": true,
+    "descripcion": "Buzo frizado con capucha, logo bordado adelante y estampa grande en la espalda. Calce oversize.",
+    "detalles": [
+      "Algodón frizado",
+      "Capucha con cordón",
+      "Bolsillo canguro"
+    ],
+    "colores": [
+      {
+        "nombre": "Café",
+        "hex": "#4A3029",
+        "familia": "cafe",
+        "fotos": [
+          {
+            "archivo": "buzo-cafe-frente.jpg",
+            "encuadre": "50% 35%"
+          },
+          {
+            "archivo": "buzo-cafe-espalda.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 4,
+          "L": 1,
+          "XL": 3,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Crema",
+        "hex": "#E3DDD1",
+        "familia": "beige",
+        "fotos": [
+          {
+            "archivo": "buzo-crema-frente.jpg",
+            "encuadre": "50% 35%"
+          },
+          {
+            "archivo": "buzo-crema-detalle.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 0,
+          "L": 6,
+          "XL": 6,
+          "XXL": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Campera Zip Oversize",
+    "categoria": "Camperas",
+    "precio": 64900,
+    "precioOferta": null,
+    "fecha": "2026-08-08",
+    "destacado": true,
+    "descripcion": "Campera con cierre, capucha y calce oversize. Cómoda, abrigada y fácil de combinar con cualquier outfit.",
+    "detalles": [
+      "Frizado interior",
+      "Cierre metálico completo",
+      "Capucha con cordón"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "campera-zip-negra-2.jpg",
+            "encuadre": "50% 35%"
+          },
+          {
+            "archivo": "campera-zip-negra-1.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 6,
+          "L": 1,
+          "XL": 2,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Jean Mom Negro",
+    "categoria": "Pantalones",
+    "precio": 54900,
+    "precioOferta": null,
+    "fecha": "2026-08-08",
+    "destacado": false,
+    "descripcion": "Mom de calce amplio en negro lavado. Se lleva con buzo crema y zapatillas blancas.",
+    "detalles": [
+      "Denim rígido",
+      "Tiro alto, pierna amplia",
+      "Cinco bolsillos"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro",
+        "hex": "#232323",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "jean-negro.jpg",
+            "encuadre": "50% 40%"
+          },
+          {
+            "archivo": "buzo-crema-frente.jpg",
+            "encuadre": "50% 85%"
+          }
+        ],
+        "stock": {
+          "38": 2,
+          "40": 1,
+          "42": 1,
+          "44": 6,
+          "46": 3,
+          "48": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Campera Universitaria 1977",
+    "categoria": "Camperas",
+    "precio": 98900,
+    "precioOferta": null,
+    "fecha": "2026-05-01",
+    "destacado": true,
+    "descripcion": "Negra, con detalles azules que la rompen. Bordados al frente, botones a presión y puños a rayas.",
+    "detalles": [
+      "Acolchada",
+      "Capucha desmontable",
+      "Puños y cintura en rib a rayas"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro y azul",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "campera-universitaria.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 2,
+          "L": 1,
+          "XL": 5,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Jean Mom Clásico",
+    "categoria": "Pantalones",
+    "precio": 52900,
+    "precioOferta": null,
+    "fecha": "2026-02-28",
+    "destacado": false,
+    "descripcion": "Los jeans mom para hombre están re en tendencia. Lavado celeste clásico y calce relajado.",
+    "detalles": [
+      "Denim rígido",
+      "Tiro medio, pierna recta amplia",
+      "Lavado celeste"
+    ],
+    "colores": [
+      {
+        "nombre": "Celeste",
+        "hex": "#8FB0CF",
+        "familia": "azul",
+        "fotos": [
+          {
+            "archivo": "jean-mom.jpg",
+            "encuadre": "50% 50%"
+          },
+          {
+            "archivo": "buzo-cafe-frente.jpg",
+            "encuadre": "50% 85%"
+          }
+        ],
+        "stock": {
+          "38": 1,
+          "40": 0,
+          "42": 6,
+          "44": 1,
+          "46": 6,
+          "48": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Remera Oversize Bross LA",
+    "categoria": "Remeras",
+    "precio": 32900,
+    "precioOferta": null,
+    "fecha": "2026-02-24",
+    "destacado": false,
+    "descripcion": "Remera oversize con estampa trasera de efecto gastado.",
+    "detalles": [
+      "Algodón peinado",
+      "Hombro caído",
+      "Estampa en espalda"
+    ],
+    "colores": [
+      {
+        "nombre": "Arena",
+        "hex": "#C9B49A",
+        "familia": "beige",
+        "fotos": [
+          {
+            "archivo": "remera-bross.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 4,
+          "L": 2,
+          "XL": 5,
+          "XXL": 2
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Bermuda Baggy Desflecada",
+    "categoria": "Pantalones",
+    "precio": 39900,
+    "precioOferta": 33900,
+    "fecha": "2026-02-24",
+    "destacado": false,
+    "descripcion": "Bermuda de denim baggy con ruedo desflecado y lavado gris oscuro.",
+    "detalles": [
+      "Denim",
+      "Calce baggy",
+      "Ruedo desflecado"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro lavado",
+        "hex": "#3A3A3C",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "remera-grafito.jpg",
+            "encuadre": "50% 92%"
+          },
+          {
+            "archivo": "remera-bross.jpg",
+            "encuadre": "50% 95%"
+          }
+        ],
+        "stock": {
+          "38": 0,
+          "40": 1,
+          "42": 3,
+          "44": 0,
+          "46": 0,
+          "48": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Remera Varsity 33",
+    "categoria": "Remeras",
+    "precio": 34900,
+    "precioOferta": null,
+    "fecha": "2026-01-14",
+    "destacado": true,
+    "descripcion": "Raglan oversize con estampa frontal grande y número en mangas. Un outfit que queda bien un lunes, un viernes o un “salgo un ratito”.",
+    "detalles": [
+      "Algodón",
+      "Mangas raglan con franja",
+      "Estampa frontal"
+    ],
+    "colores": [
+      {
+        "nombre": "Verde inglés",
+        "hex": "#2F3B33",
+        "familia": "verde",
+        "fotos": [
+          {
+            "archivo": "remera-verde.jpg",
+            "encuadre": "50% 25%"
+          }
+        ],
+        "stock": {
+          "S": 2,
+          "M": 4,
+          "L": 6,
+          "XL": 2,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Bermuda Cargo Denim",
+    "categoria": "Pantalones",
+    "precio": 42900,
+    "precioOferta": null,
+    "fecha": "2026-01-14",
+    "destacado": false,
+    "descripcion": "Bermuda cargo de denim celeste con bolsillos laterales.",
+    "detalles": [
+      "Denim",
+      "Bolsillos cargo",
+      "Largo a la rodilla"
+    ],
+    "colores": [
+      {
+        "nombre": "Celeste",
+        "hex": "#9DB7CC",
+        "familia": "azul",
+        "fotos": [
+          {
+            "archivo": "remera-verde.jpg",
+            "encuadre": "50% 95%"
+          }
+        ],
+        "stock": {
+          "38": 1,
+          "40": 3,
+          "42": 5,
+          "44": 3,
+          "46": 3,
+          "48": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Remera Oversize Strong",
+    "categoria": "Remeras",
+    "precio": 29900,
+    "precioOferta": null,
+    "fecha": "2026-01-14",
+    "destacado": false,
+    "descripcion": "Remera + bermuda = combo ganador. Fresca, cómoda, versátil, con vivos negros.",
+    "detalles": [
+      "Algodón",
+      "Hombro caído",
+      "Vivos en contraste"
+    ],
+    "colores": [
+      {
+        "nombre": "Gris perla",
+        "hex": "#B9C0C8",
+        "familia": "gris",
+        "fotos": [
+          {
+            "archivo": "remera-strong.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 5,
+          "L": 0,
+          "XL": 1,
+          "XXL": 2
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Remera Raglan PLK",
+    "categoria": "Remeras",
+    "precio": 29900,
+    "precioOferta": 25400,
+    "fecha": "2026-01-14",
+    "destacado": false,
+    "descripcion": "Remera oversize blanca con vivos negros en las costuras raglan y monograma crudo.",
+    "detalles": [
+      "Algodón",
+      "Mangas raglan",
+      "Vivos negros"
+    ],
+    "colores": [
+      {
+        "nombre": "Blanco",
+        "hex": "#F4F4F2",
+        "familia": "blanco",
+        "fotos": [
+          {
+            "archivo": "remera-plk.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 3,
+          "M": 6,
+          "L": 6,
+          "XL": 6,
+          "XXL": 2
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Remera Oversize Flame",
+    "categoria": "Remeras",
+    "precio": 31900,
+    "precioOferta": null,
+    "fecha": "2026-01-14",
+    "destacado": false,
+    "descripcion": "Comodidad y estilo en un solo outfit. Estampas laterales y logo chico al pecho.",
+    "detalles": [
+      "Algodón",
+      "Corte boxy",
+      "Estampa lateral"
+    ],
+    "colores": [
+      {
+        "nombre": "Grafito",
+        "hex": "#3A3533",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "remera-grafito.jpg",
+            "encuadre": "50% 25%"
+          }
+        ],
+        "stock": {
+          "S": 2,
+          "M": 3,
+          "L": 0,
+          "XL": 2,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Bermuda Mom",
+    "categoria": "Pantalones",
+    "precio": 36900,
+    "precioOferta": null,
+    "fecha": "2026-01-14",
+    "destacado": false,
+    "descripcion": "Bermuda mom negra de gabardina, para combinar con cualquier remera oversize.",
+    "detalles": [
+      "Gabardina",
+      "Calce mom amplio",
+      "Largo a la rodilla"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "remera-plk.jpg",
+            "encuadre": "50% 95%"
+          },
+          {
+            "archivo": "remera-strong.jpg",
+            "encuadre": "50% 92%"
+          }
+        ],
+        "stock": {
+          "38": 0,
+          "40": 2,
+          "42": 4,
+          "44": 5,
+          "46": 1,
+          "48": 3
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Chomba Rayada Cuello Abierto",
+    "categoria": "Chombas",
+    "precio": 34900,
+    "precioOferta": 29900,
+    "fecha": "2025-10-20",
+    "destacado": false,
+    "descripcion": "El combo perfecto: comodidad y flow. Tejido liviano a rayas con cuello abierto.",
+    "detalles": [
+      "Tejido de punto liviano",
+      "Rayas blanco y negro",
+      "Cuello abierto"
+    ],
+    "colores": [
+      {
+        "nombre": "Blanco y negro",
+        "hex": "#F3F2EE",
+        "familia": "blanco",
+        "fotos": [
+          {
+            "archivo": "chomba-rayada.jpg",
+            "encuadre": "50% 25%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 0,
+          "L": 2,
+          "XL": 0,
+          "XXL": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Rayado Oversize",
+    "categoria": "Buzos",
+    "precio": 49900,
+    "precioOferta": null,
+    "fecha": "2025-08-07",
+    "destacado": false,
+    "descripcion": "Buzo cuello redondo a rayas finas, puños y cintura en rib.",
+    "detalles": [
+      "Algodón frizado liviano",
+      "Cuello redondo",
+      "Hombro caído"
+    ],
+    "colores": [
+      {
+        "nombre": "Blanco",
+        "hex": "#F3F2EE",
+        "familia": "blanco",
+        "fotos": [
+          {
+            "archivo": "sweater-rayado-blanco.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 3,
+          "M": 3,
+          "L": 6,
+          "XL": 4,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Negro",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "sweater-rayado-negro.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 5,
+          "L": 6,
+          "XL": 1,
+          "XXL": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Remera Waffle Manga Larga",
+    "categoria": "Remeras",
+    "precio": 27900,
+    "precioOferta": null,
+    "fecha": "2025-08-07",
+    "destacado": false,
+    "descripcion": "Remera de manga larga en tejido waffle, ideal para usar sola o debajo de una campera.",
+    "detalles": [
+      "Tejido waffle",
+      "Manga larga",
+      "Calce regular"
+    ],
+    "colores": [
+      {
+        "nombre": "Blanco",
+        "hex": "#F1EFEA",
+        "familia": "blanco",
+        "fotos": [
+          {
+            "archivo": "waffle-corderoy.jpg",
+            "encuadre": "50% 20%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 4,
+          "L": 4,
+          "XL": 4,
+          "XXL": 3
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Pantalón Corderoy",
+    "categoria": "Pantalones",
+    "precio": 49900,
+    "precioOferta": null,
+    "fecha": "2025-08-07",
+    "destacado": false,
+    "descripcion": "Pantalón de corderoy gris con pierna recta y cintura cómoda.",
+    "detalles": [
+      "Corderoy fino",
+      "Pierna recta",
+      "Bolsillos al bies"
+    ],
+    "colores": [
+      {
+        "nombre": "Gris",
+        "hex": "#A9ADB2",
+        "familia": "gris",
+        "fotos": [
+          {
+            "archivo": "pantalon-corderoy-detalle.jpg",
+            "encuadre": "50% 50%"
+          },
+          {
+            "archivo": "waffle-corderoy.jpg",
+            "encuadre": "50% 85%"
+          }
+        ],
+        "stock": {
+          "38": 0,
+          "40": 5,
+          "42": 1,
+          "44": 0,
+          "46": 0,
+          "48": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Moon Thief",
+    "categoria": "Buzos",
+    "precio": 56900,
+    "precioOferta": null,
+    "fecha": "2025-08-05",
+    "destacado": false,
+    "descripcion": "No es solo un buzo. Es ese buzo. Estampa grande en la espalda y capucha amplia.",
+    "detalles": [
+      "Algodón frizado",
+      "Capucha",
+      "Estampa en espalda"
+    ],
+    "colores": [
+      {
+        "nombre": "Arena",
+        "hex": "#BFA592",
+        "familia": "beige",
+        "fotos": [
+          {
+            "archivo": "buzo-moon-beige.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 5,
+          "L": 5,
+          "XL": 1,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Café",
+        "hex": "#5A3C35",
+        "familia": "cafe",
+        "fotos": [
+          {
+            "archivo": "buzo-moon-cafe.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 1,
+          "L": 3,
+          "XL": 0,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Love Manhattan",
+    "categoria": "Buzos",
+    "precio": 56900,
+    "precioOferta": null,
+    "fecha": "2025-08-05",
+    "destacado": false,
+    "descripcion": "Buzo con capucha y estampa trasera Love From Bilbao.",
+    "detalles": [
+      "Algodón frizado",
+      "Capucha",
+      "Estampa en espalda"
+    ],
+    "colores": [
+      {
+        "nombre": "Malva",
+        "hex": "#8A5E57",
+        "familia": "cafe",
+        "fotos": [
+          {
+            "archivo": "buzo-love.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 2,
+          "L": 5,
+          "XL": 0,
+          "XXL": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Country Club",
+    "categoria": "Buzos",
+    "precio": 56900,
+    "precioOferta": 48400,
+    "fecha": "2025-08-05",
+    "destacado": false,
+    "descripcion": "Escudo Country Club en la espalda. Oversize, cómodo y con toda la facha.",
+    "detalles": [
+      "Algodón frizado",
+      "Capucha",
+      "Estampa en espalda"
+    ],
+    "colores": [
+      {
+        "nombre": "Arena",
+        "hex": "#C8A887",
+        "familia": "beige",
+        "fotos": [
+          {
+            "archivo": "buzo-club-beige.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 4,
+          "L": 0,
+          "XL": 2,
+          "XXL": 0
+        }
+      },
+      {
+        "nombre": "Negro",
+        "hex": "#1D1D1F",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "buzo-club-negro.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 2,
+          "L": 0,
+          "XL": 5,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Graffiti",
+    "categoria": "Buzos",
+    "precio": 56900,
+    "precioOferta": null,
+    "fecha": "2025-08-05",
+    "destacado": false,
+    "descripcion": "Buzo negro con estampa estilo graffiti en la espalda.",
+    "detalles": [
+      "Algodón frizado",
+      "Capucha",
+      "Estampa en espalda"
+    ],
+    "colores": [
+      {
+        "nombre": "Negro",
+        "hex": "#1B1A19",
+        "familia": "negro",
+        "fotos": [
+          {
+            "archivo": "buzo-graffiti.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 2,
+          "M": 2,
+          "L": 6,
+          "XL": 5,
+          "XXL": 2
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Buzo Bilbao World",
+    "categoria": "Buzos",
+    "precio": 56900,
+    "precioOferta": null,
+    "fecha": "2025-08-05",
+    "destacado": false,
+    "descripcion": "Estampa Bilbao Of The World en naranja sobre la espalda.",
+    "detalles": [
+      "Algodón frizado",
+      "Capucha",
+      "Estampa en espalda"
+    ],
+    "colores": [
+      {
+        "nombre": "Celeste",
+        "hex": "#7FA6D3",
+        "familia": "azul",
+        "fotos": [
+          {
+            "archivo": "buzo-bilbao-celeste.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 2,
+          "L": 0,
+          "XL": 6,
+          "XXL": 0
+        }
+      },
+      {
+        "nombre": "Gris perla",
+        "hex": "#D9D9D6",
+        "familia": "gris",
+        "fotos": [
+          {
+            "archivo": "buzo-bilbao-blanco.jpg",
+            "encuadre": "50% 40%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 1,
+          "L": 2,
+          "XL": 0,
+          "XXL": 2
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Campera Técnica con Capucha",
+    "categoria": "Camperas",
+    "precio": 119900,
+    "precioOferta": null,
+    "fecha": "2025-07-01",
+    "destacado": false,
+    "descripcion": "Campera acolchada con capucha desmontable, bolsillos con cierre y detalles reflectivos en las mangas.",
+    "detalles": [
+      "Capucha desmontable",
+      "Bolsillos con cierre",
+      "Puños con abrojo"
+    ],
+    "colores": [
+      {
+        "nombre": "Rojo",
+        "hex": "#C8282D",
+        "familia": "rojo",
+        "fotos": [
+          {
+            "archivo": "campera-tecnica-roja.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 2,
+          "L": 3,
+          "XL": 6,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Azul marino",
+        "hex": "#1F2A4D",
+        "familia": "azul",
+        "fotos": [
+          {
+            "archivo": "campera-tecnica-azul.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 0,
+          "L": 6,
+          "XL": 4,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Verde oliva",
+        "hex": "#5A5A34",
+        "familia": "verde",
+        "fotos": [
+          {
+            "archivo": "campera-tecnica-verde.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 3,
+          "M": 4,
+          "L": 3,
+          "XL": 6,
+          "XXL": 3
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Campera Puffer College",
+    "categoria": "Camperas",
+    "precio": 104900,
+    "precioOferta": 89900,
+    "fecha": "2025-06-17",
+    "destacado": false,
+    "descripcion": "Campera unisex con diseño estilo college americano, ideal para un look urbano, deportivo y moderno.",
+    "detalles": [
+      "Acolchada",
+      "Capucha con cordones",
+      "Puños y cintura en rib a rayas"
+    ],
+    "colores": [
+      {
+        "nombre": "Crema",
+        "hex": "#EDE3C9",
+        "familia": "beige",
+        "fotos": [
+          {
+            "archivo": "campera-puffer-crema.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 0,
+          "L": 0,
+          "XL": 0,
+          "XXL": 0
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Rompevientos Racing Retro",
+    "categoria": "Camperas",
+    "precio": 89900,
+    "precioOferta": null,
+    "fecha": "2025-05-23",
+    "destacado": false,
+    "descripcion": "Modelo tipo windbreaker o rompevientos, con estética retro-motocross y corte recto.",
+    "detalles": [
+      "Tela rompevientos",
+      "Parches bordados",
+      "Corte recto"
+    ],
+    "colores": [
+      {
+        "nombre": "Gris y negro",
+        "hex": "#A9ADB2",
+        "familia": "gris",
+        "fotos": [
+          {
+            "archivo": "campera-racing-gris.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 1,
+          "M": 6,
+          "L": 4,
+          "XL": 5,
+          "XXL": 1
+        }
+      },
+      {
+        "nombre": "Rojo y negro",
+        "hex": "#C8282D",
+        "familia": "rojo",
+        "fotos": [
+          {
+            "archivo": "campera-racing-roja.jpg",
+            "encuadre": "50% 35%"
+          }
+        ],
+        "stock": {
+          "S": 0,
+          "M": 6,
+          "L": 3,
+          "XL": 4,
+          "XXL": 1
+        }
+      }
+    ]
+  },
+  {
+    "nombre": "Campera Canvas Micropolar",
+    "categoria": "Camperas",
+    "precio": 94900,
+    "precioOferta": null,
+    "fecha": "2025-05-22",
+    "destacado": true,
+    "descripcion": "Prenda funcional y versátil, perfecta para otoño e invierno. Forro interior micropolar y cierre frontal.",
+    "detalles": [
+      "Canvas",
+      "Forro micropolar",
+      "Cuello alto con cierre"
+    ],
+    "colores": [
+      {
+        "nombre": "Camel",
+        "hex": "#A57A4E",
+        "familia": "cafe",
+        "fotos": [
+          {
+            "archivo": "campera-marron.jpg",
+            "encuadre": "50% 30%"
+          }
+        ],
+        "stock": {
+          "S": 2,
+          "M": 5,
+          "L": 3,
+          "XL": 3,
+          "XXL": 3
+        }
+      }
+    ]
+  }
+]

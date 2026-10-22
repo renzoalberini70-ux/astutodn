@@ -1,0 +1,77 @@
+server:
+  port: ${PORT:8080}
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: astutodn-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/astutodn}
+    username: ${DB_USER:astutodn}
+    password: ${DB_PASSWORD:astutodn}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_batch_fetch_size: 100
+        jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 60MB
+
+app:
+  jwt:
+    # En producción usá una clave larga y aleatoria (mínimo 32 caracteres)
+    secret: ${JWT_SECRET:cambiar-esta-clave-por-una-larga-y-aleatoria-de-32+}
+    horas: ${JWT_HORAS:12}
+  admin:
+    email: ${ADMIN_EMAIL:admin@astutodn.com}
+    password: ${ADMIN_PASSWORD:cambiar123}
+    nombre: ${ADMIN_NOMBRE:Dueño ASTUTODN}
+  cors:
+    # En la PC también se aceptan las IPs de la red de casa (192.168.x.x), para probar desde el celu.
+    # En producción: CORS_ORIGINS=https://astutodn.com.ar,https://panel.astutodn.com.ar
+    origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:3001,http://192.168.*:3000,http://192.168.*:3001}
+  fotos:
+    lado-maximo: 1800
+    calidad-jpeg: 0.9
+  seed:
+    # Carga el catálogo de ejemplo (con fotos) la primera vez, si la base está vacía
+    enabled: ${SEED_ENABLED:true}
+    dir: ${SEED_DIR:./seed}
+
+  mp:
+    # Access Token de Mercado Pago. NUNCA lo escribas acá: va en backend\secretos.bat (local) o en las variables del servidor
+    access-token: ${MP_ACCESS_TOKEN:}
+    # Adónde vuelve el comprador después de pagar
+    tienda-url: ${TIENDA_URL:http://localhost:3000}
+    # URL pública del backend para los avisos de pago (solo en producción, ej: https://api.astutodn.com.ar/api/pagos/webhook)
+    webhook-url: ${MP_WEBHOOK_URL:}
+    # Cómo aparece la compra en el resumen de la tarjeta
+    nombre-resumen: ${MP_NOMBRE_RESUMEN:ASTUTODN}
+
+  transferencia:
+    # Se muestran al comprador que elige pagar por transferencia. Dejá el alias vacío para ocultar la opción.
+    alias: ${TRANSF_ALIAS:david.navar2024}
+    cvu: ${TRANSF_CVU:0000003100054043356075}
+    titular: ${TRANSF_TITULAR:Nahuel David Navarro}
+    # % de descuento por pagar con transferencia
+    descuento: ${TRANSF_DESCUENTO:10}
+  envio:
+    # Precio del envío según CANTIDAD DE PRENDAS, igual para todo el país.
+    # Formato: hastaPrendas:precioSucursal:precioDomicilio ; ...  (el último tramo vale para cualquier cantidad mayor)
+    # Ejemplo de abajo: 1-2 prendas $7.900/$10.900 · 3-4 prendas $10.900/$13.900 · 5 o más $13.900/$16.900
+    tramos: "${ENVIO_TRAMOS:2:7900:10900;4:10900:13900;99:13900:16900}"
+    # Envío gratis cuando las prendas suman este monto o más (0 = sin envío gratis)
+    gratis-desde: ${ENVIO_GRATIS_DESDE:100000}
+
+logging:
+  level:
+    com.astutodn: INFO

@@ -1,0 +1,3 @@
+Poné acá los logos oficiales (svg o png), con estos nombres:
+visa, mastercard, naranja, mercadopago, transferencia
+Ej: visa.svg, mastercard.png

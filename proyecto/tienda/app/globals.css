@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { @apply bg-chalk text-ink font-body antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid #B07A4B; outline-offset: 3px; }
+  ::selection { background: #121110; color: #F5F3EF; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto max-w-site; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .etiqueta { @apply font-mono text-xs uppercase tracking-[.12em]; }
+  .titulo { @apply font-display font-extrabold uppercase leading-[.86]; }
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-3 border-[1.5px] px-6 font-mono text-[13px] uppercase tracking-[.12em] no-underline transition-colors duration-300; }
+  .btn-solid { @apply btn border-ink bg-ink text-paper hover:border-camel hover:bg-camel; }
+  .btn-ghost { @apply btn border-current hover:bg-ink hover:text-paper hover:border-ink; }
+  .chip { @apply min-h-[40px] shrink-0 rounded-full border-[1.5px] border-ink/25 px-4 text-sm font-semibold transition-colors hover:border-ink; }
+  .chip[aria-pressed='true'] { @apply border-ink bg-ink text-paper; }
+  .talle { @apply h-11 min-w-[48px] border-[1.5px] border-ink/25 px-3 font-mono text-sm transition-colors hover:border-ink disabled:cursor-not-allowed disabled:line-through disabled:opacity-35; }
+  .talle[aria-pressed='true'] { @apply border-ink bg-ink text-paper; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ===== Paridad con la demo: tonos por sección, revelado, parallax, masthead ===== */
+:root { --bg: #E8E5DF; --fg: #121110; }
+body { background-color: var(--bg); color: var(--fg); }
+body[data-tono='ink'] { --bg: #121110; --fg: #ECE8E1; }
+body[data-tono='espresso'] { --bg: #2A1E17; --fg: #F4EADF; }
+body[data-tono='sand'] { --bg: #D3C5AE; --fg: #121110; }
+.hdr-solido { background-color: color-mix(in srgb, var(--bg) 97%, transparent); }
+.borde-fondo { border-color: var(--bg); transition: border-color .9s; }
+
+.masthead { font-family: var(--f-display), Impact, sans-serif; font-weight: 900; font-size: clamp(70px, 22.6vw, 330px); line-height: .8; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; display: flex; justify-content: space-between; margin: 0; }
+.masthead span { display: inline-block; animation: letra 1.1s cubic-bezier(.2,.7,.1,1) both; }
+@keyframes letra { from { transform: translateY(60%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0 0 -10% 0); } }
+.palabra { display: inline-block; animation: letra 1s cubic-bezier(.2,.7,.1,1) both; }
+
+.rv { transition: transform 1s cubic-bezier(.2,.7,.1,1), opacity 1s cubic-bezier(.2,.7,.1,1), clip-path 1.2s cubic-bezier(.2,.7,.1,1); }
+.rv.pre { transform: translateY(48px); opacity: 0; }
+.rv-img.pre { clip-path: inset(0 0 100% 0); transform: none; opacity: 1; }
+
+.gota { position: relative; width: 1.5px; height: 44px; overflow: hidden; background: color-mix(in srgb, currentColor 25%, transparent); }
+.gota::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 40%; background: currentColor; animation: gota 1.8s cubic-bezier(.2,.7,.1,1) infinite; }
+@keyframes gota { from { transform: translateY(-100%); } to { transform: translateY(260%); } }
+
+/* Grilla asimétrica de "Mirá lo que entró" */
+.feat { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(12px, 1.6vw, 24px); align-items: start; }
+.feat > :nth-child(1) { grid-column: 1 / 6; }
+.feat > :nth-child(2) { grid-column: 7 / 10; margin-top: 18vw; }
+.feat > :nth-child(3) { grid-column: 10 / 13; margin-top: 6vw; }
+.feat > :nth-child(4) { grid-column: 2 / 5; margin-top: -10vw; }
+.feat > :nth-child(5) { grid-column: 6 / 9; margin-top: 2vw; }
+.feat > :nth-child(6) { grid-column: 9 / 13; margin-top: -4vw; }
+.feat > :nth-child(1) .tarjeta-img { aspect-ratio: 4 / 5; }
+@media (max-width: 900px) {
+  .feat { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-right: -16px; padding-right: 16px; padding-bottom: 12px; scrollbar-width: none; }
+  .feat::-webkit-scrollbar { display: none; }
+  .feat > * { flex: 0 0 72%; scroll-snap-align: start; margin-top: 0 !important; }
+}
+
+.texto-fantasma { font-family: var(--f-display), Impact, sans-serif; font-weight: 900; font-size: clamp(90px, 20vw, 300px); line-height: .8; text-transform: uppercase; opacity: .12; white-space: nowrap; overflow: hidden; user-select: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv.pre { transform: none; opacity: 1; clip-path: none; }
+}
+@keyframes sacudir { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+/* Cinta: bordes que se desvanecen en los costados */
+.cinta { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+@media (prefers-reduced-motion: reduce) { .cinta .animate-cinta { animation: none !important; } }
+
+/* ===== Rendimiento ===== */
+/* Animaciones infinitas en su propia capa de GPU: no se traban aunque la página esté trabajando */
+.anim-gpu { will-change: transform; transform: translateZ(0); backface-visibility: hidden; }
+@keyframes cinta-gpu { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+/* Tarjetas fuera de pantalla: el navegador no las dibuja hasta que te acercás */
+.tarjeta-lejana { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+
+/* Cinta de anuncios: cada grupo se anima solo (capas más chicas = más fluido en celulares) */
+.cinta-pista { animation: cinta-pista 26s linear infinite; will-change: transform; backface-visibility: hidden; }
+@keyframes cinta-pista { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+@media (hover: hover) { .cinta-barra:hover .cinta-pista { animation-play-state: paused; } }
+
+/* Botón de WhatsApp: ondas que salen del círculo y se desvanecen */
+.wpp-onda { opacity: 0; animation: wpp-onda 1.6s cubic-bezier(.2,.6,.35,1) infinite; will-change: transform, opacity; }
+@keyframes wpp-onda { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.75); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .cinta-pista, .wpp-onda { animation: none; } }

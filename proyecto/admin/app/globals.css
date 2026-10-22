@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper text-ink font-body antialiased; }
+  :focus-visible { outline: 2px solid #B07A4B; outline-offset: 2px; }
+}
+
+@layer components {
+  .etiqueta { @apply font-mono text-[11px] uppercase tracking-[.12em]; }
+  .titulo { @apply font-display font-extrabold uppercase leading-[.9]; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 border-[1.5px] px-5 font-mono text-xs uppercase tracking-[.12em] transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-solid { @apply btn border-ink bg-ink text-paper hover:border-camel hover:bg-camel; }
+  .btn-ghost { @apply btn border-ink/30 hover:border-ink hover:bg-ink hover:text-paper; }
+  .campo { @apply flex min-w-0 flex-col gap-1.5; }
+  .campo > label, .campo > .lbl { @apply etiqueta opacity-75; }
+  .input { @apply min-h-[46px] w-full border-[1.5px] border-chalk2 bg-white px-3 text-[15px] outline-none focus:border-ink; }
+  .pastilla { @apply whitespace-nowrap rounded-sm px-2 py-1 font-mono text-[11px]; }
+}

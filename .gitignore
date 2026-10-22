@@ -1,0 +1,13 @@
+# Solo se sube la carpeta "proyecto" (la tienda). Lo demás queda en tu compu.
+/img/
+/index.html
+/publicidad/
+/proyecto/_tmp/
+
+node_modules/
+.next/
+target/
+.env
+.env.local
+*.log
+secretos.bat

@@ -1,0 +1,5 @@
+target
+secretos.bat
+*.log
+.idea
+.vscode
