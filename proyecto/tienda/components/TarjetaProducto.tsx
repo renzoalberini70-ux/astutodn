@@ -20,7 +20,7 @@ export default function TarjetaProducto({ p, indice = 0 }: { p: Producto; indice
   return (
     <article className={`group flex min-w-0 animate-subir flex-col gap-3 ${indice >= 8 ? 'tarjeta-lejana' : ''}`} style={{ animationDelay: `${Math.min(indice, 12) * 45}ms` }}>
       <div className="tarjeta-img relative aspect-[3/4] overflow-hidden bg-chalk2">
-        <Link href={`/producto/${p.slug}`} className="absolute inset-0 block" aria-label={`Ver ${p.nombre}`}>
+        <Link prefetch={false} href={`/producto/${p.slug}`} className="absolute inset-0 block" aria-label={`Ver ${p.nombre}`}>
           {foto && (
             <img src={miniatura(foto.url)} alt={`${p.nombre}, color ${color?.nombre}`} loading="lazy" decoding="async" style={{ objectPosition: foto.encuadre }}
               className={`absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-suave group-hover:scale-[1.045] ${agotado ? 'opacity-60 grayscale' : ''}`} />
@@ -42,7 +42,7 @@ export default function TarjetaProducto({ p, indice = 0 }: { p: Producto; indice
         </div>
       </div>
       <div className="grid grid-cols-1 items-baseline gap-x-3 gap-y-0.5 sm:grid-cols-[1fr_auto]">
-        <Link href={`/producto/${p.slug}`} className="text-[15px] font-semibold leading-tight no-underline">{p.nombre}</Link>
+        <Link prefetch={false} href={`/producto/${p.slug}`} className="text-[15px] font-semibold leading-tight no-underline">{p.nombre}</Link>
         <span className="whitespace-nowrap font-mono text-sm tabular-nums sm:text-right">
           {p.precioOferta ? (<><s className="mr-1.5 text-xs opacity-50">{pesos(p.precio)}</s><span className="text-sale">{pesos(p.precioOferta)}</span></>) : pesos(p.precio)}
         </span>

@@ -80,15 +80,17 @@ body[data-tono='sand'] { --bg: #D3C5AE; --fg: #121110; }
 .anim-gpu { will-change: transform; transform: translateZ(0); backface-visibility: hidden; }
 @keyframes cinta-gpu { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 /* Tarjetas fuera de pantalla: el navegador no las dibuja hasta que te acercás */
-.tarjeta-lejana { content-visibility: auto; contain-intrinsic-size: auto 420px; }
+.tarjeta-lejana { }
 
 /* Cinta de anuncios: cada grupo se anima solo (capas más chicas = más fluido en celulares) */
+.cinta-barra { transform: translate3d(0,0,0); contain: layout paint; }
 .cinta-pista { animation: cinta-pista 26s linear infinite; will-change: transform; backface-visibility: hidden; }
 @keyframes cinta-pista { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
 @media (hover: hover) { .cinta-barra:hover .cinta-pista { animation-play-state: paused; } }
 
 /* Botón de WhatsApp: ondas que salen del círculo y se desvanecen */
-.wpp-onda { opacity: 0; animation: wpp-onda 1.6s cubic-bezier(.2,.6,.35,1) infinite; will-change: transform, opacity; }
-@keyframes wpp-onda { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.75); opacity: 0; } }
+.wpp-fijo { transform: translate3d(0,0,0); isolation: isolate; }
+.wpp-onda { opacity: 0; animation: wpp-onda 2s ease-out infinite; will-change: transform, opacity; transform: translate3d(0,0,0) scale(1); }
+@keyframes wpp-onda { 0% { transform: translate3d(0,0,0) scale(1); opacity: .45; } 100% { transform: translate3d(0,0,0) scale(1.6); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .cinta-pista, .wpp-onda { animation: none; } }

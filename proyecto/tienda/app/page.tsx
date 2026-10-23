@@ -16,7 +16,7 @@ export default function Inicio() {
             className="h-full w-full object-cover" style={{ objectPosition: '50% 28%' }} fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent lg:hidden" />
           {/* Promo compacta en la esquina superior derecha (zona de fondo, sin tapar al modelo) */}
-          <span className="absolute right-3 top-3 z-10 flex flex-col items-end gap-1 border border-white/15 bg-black/55 px-3 py-2 text-right text-white backdrop-blur-md lg:right-5 lg:top-5 lg:px-4 lg:py-2.5">
+          <span className="absolute right-3 top-3 z-10 flex flex-col items-end gap-1 border border-white/15 bg-black/70 px-3 py-2 text-right text-white lg:right-5 lg:top-5 lg:px-4 lg:py-2.5">
             <b className="font-display text-[20px] font-black uppercase leading-none tracking-[.02em] lg:text-[24px]">10% OFF</b>
             <span className="font-mono text-[8.5px] uppercase leading-none tracking-[.2em] text-white/80 lg:text-[10px]">Transferencia bancaria</span>
           </span>
