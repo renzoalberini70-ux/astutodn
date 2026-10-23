@@ -201,8 +201,8 @@ public class ImportacionService {
             pesos.setDataFormat(wb.createDataFormat().getFormat("\"$\" #,##0"));
 
             Sheet hoja = wb.createSheet("Stock");
-            List<String> cab = new ArrayList<>(List.of("Nombre", "Categoría", "Precio", "Precio oferta", "Color", "Descripción"));
-            cab.addAll(talles);
+            // Mismo formato que el inventario del local: una fila por talle
+            List<String> cab = List.of("CODIGO", "PRENDA", "COLOR", "TALLE", "STOCK", "PRECIO", "CATEGORIA");
             Row r0 = hoja.createRow(0);
             for (int i = 0; i < cab.size(); i++) {
                 Cell c = r0.createCell(i);
@@ -210,50 +210,40 @@ public class ImportacionService {
                 c.setCellStyle(titulo);
             }
             Object[][] ejemplos = {
-                    {"Buzo Oversize Frizado", "Buzos", 45900, null, "Negro", "Frizado pesado, calce oversize", Map.of("S", 2, "M", 4, "L", 4, "XL", 2)},
-                    {"Buzo Oversize Frizado", "Buzos", 45900, null, "Gris melange", "", Map.of("M", 3, "L", 3)},
-                    {"Jean Mom Celeste", "Pantalones", 52900, 47900, "Celeste", "Tiro alto, rígido", Map.of("38", 2, "40", 3, "42", 3, "44", 1)},
+                    {"CHOMBA PORTOFINO", "VISON", "S", 1, 27000},
+                    {null, "VISON", "M", 2, 27000},
+                    {null, "VISON", "L", "SIN STOCK", 27000},
+                    {null, "NEGRO", "M", 3, 27000},
+                    {"GORRAS VINTAGE", "AZUL", "UNICO", 3, 14000},
+                    {null, "BEIGE", "UNICO", 1, 14000},
             };
-            List<String> lt = new ArrayList<>(talles);
             for (int i = 0; i < ejemplos.length; i++) {
                 Row r = hoja.createRow(i + 1);
                 Object[] e = ejemplos[i];
-                r.createCell(0).setCellValue((String) e[0]);
-                r.createCell(1).setCellValue((String) e[1]);
-                Cell pr = r.createCell(2); pr.setCellValue((Integer) e[2]); pr.setCellStyle(pesos);
-                if (e[3] != null) { Cell of = r.createCell(3); of.setCellValue((Integer) e[3]); of.setCellStyle(pesos); }
-                r.createCell(4).setCellValue((String) e[4]);
-                r.createCell(5).setCellValue((String) e[5]);
-                @SuppressWarnings("unchecked") Map<String, Integer> st = (Map<String, Integer>) e[6];
-                st.forEach((t, n) -> r.createCell(6 + lt.indexOf(t)).setCellValue(n));
+                if (e[0] != null) r.createCell(1).setCellValue((String) e[0]);
+                r.createCell(2).setCellValue((String) e[1]);
+                r.createCell(3).setCellValue((String) e[2]);
+                if (e[3] instanceof Integer n) r.createCell(4).setCellValue(n); else r.createCell(4).setCellValue((String) e[3]);
+                Cell pr = r.createCell(5); pr.setCellValue((Integer) e[4]); pr.setCellStyle(pesos);
             }
-            hoja.setColumnWidth(0, 30 * 256);
-            hoja.setColumnWidth(1, 14 * 256);
-            hoja.setColumnWidth(2, 13 * 256);
-            hoja.setColumnWidth(3, 14 * 256);
-            hoja.setColumnWidth(4, 16 * 256);
-            hoja.setColumnWidth(5, 34 * 256);
-            for (int i = 6; i < cab.size(); i++) hoja.setColumnWidth(i, 7 * 256);
-            hoja.createFreezePane(1, 1);
-            hoja.setAutoFilter(new CellRangeAddress(0, 0, 0, cab.size() - 1));
+            int[] anchos = {10, 30, 18, 9, 11, 13, 16};
+            for (int i = 0; i < anchos.length; i++) hoja.setColumnWidth(i, anchos[i] * 256);
+            hoja.createFreezePane(0, 1);
 
             Sheet ayuda = wb.createSheet("Cómo usarla");
             String[] lineas = {
                     "CÓMO CARGAR EL STOCK",
                     "",
-                    "1. Una fila por prenda y color. Si una prenda viene en 3 colores, son 3 filas con el mismo nombre.",
-                    "2. En las columnas de talles poné cuántas unidades hay. Dejá vacío el talle que no tenés.",
-                    "3. Borrá las filas de ejemplo antes de subirla.",
+                    "Una fila por TALLE. El nombre de la PRENDA va solo en la primera fila; las de abajo se toman de la misma prenda.",
+                    "COLOR: repetilo en cada fila. TALLE: S, M, L, XL, XXL (o 38, 40… en pantalones). Para gorras, billeteras, etc. poné UNICO.",
+                    "STOCK: cuántas unidades hay. 'SIN STOCK' o vacío = 0. PRECIO: el precio de venta.",
+                    "CODIGO: opcional (no se usa). CATEGORIA: opcional. Si la dejás vacía, se adivina por el nombre",
+                    "   (Chomba → Chombas, Camisa → Camisas, Short/Bermuda → Bermudas, Gorra/Billetera/Cinto → Accesorios, etc.).",
                     "",
-                    "PRENDAS NUEVAS: necesitan Nombre, Categoría, Precio y Color. Se crean OCULTAS:",
-                    "   subiles una foto desde 'Productos y stock' y activá 'Visible' para publicarlas.",
-                    "PRENDAS QUE YA ESTÁN EN LA WEB: alcanza con Nombre (igual que en la web), Color y talles.",
-                    "   Precio, oferta y descripción solo se cambian si los completás.",
-                    "",
-                    "Precio oferta: dejalo vacío para no cambiarlo, o poné 0 para sacar la oferta.",
                     "Categorías: " + String.join(", ", cats.stream().map(Categoria::getNombre).toList()),
-                    "Talles por categoría: " + String.join(" | ", cats.stream().map(c -> c.getNombre() + ": " + String.join(", ", c.listaTalles())).toList()),
                     "",
+                    "Las prendas nuevas se crean OCULTAS. Subí las fotos desde 'Fotos masivas' (una carpeta por 'Prenda - Color')",
+                    "   o desde 'Productos y stock', y se publican.",
                     "Al subirla, el panel te muestra una vista previa. Nada se guarda hasta que tocás 'Confirmar'.",
                     "Elegí 'Sumar al stock' cuando entra mercadería nueva, o 'Reemplazar' si contaste todo el local.",
             };
@@ -372,7 +362,14 @@ public class ImportacionService {
             else if (h.equals("color")) col.putIfAbsent("color", j);
             else if (h.equals("hex") || h.contains("codigo color")) col.putIfAbsent("hex", j);
             else if (h.startsWith("descripcion") || h.equals("detalle")) col.putIfAbsent("descripcion", j);
+            else if (h.equals("talle") || h.equals("talles") || h.equals("talla")) col.putIfAbsent("talle", j);
+            else if (h.equals("stock") || h.equals("cantidad") || h.equals("unidades")) col.putIfAbsent("stock", j);
             else if (tallesValidos.contains(hTalle)) colTalles.putIfAbsent(hTalle, j);
+        }
+        // Formato del inventario del local: una fila por talle (PRENDA · COLOR · TALLE · STOCK · PRECIO)
+        if (colTalles.isEmpty() && col.containsKey("talle") && col.containsKey("stock")) {
+            if (!col.containsKey("color")) throw new ReglaNegocioException("Falta la columna \"Color\".");
+            return interpretarPorTalle(tabla, filaCab, col, tallesValidos);
         }
         if (!col.containsKey("color")) throw new ReglaNegocioException("Falta la columna \"Color\". Usá la planilla modelo del panel.");
         if (colTalles.isEmpty()) throw new ReglaNegocioException("No encontramos columnas de talles (S, M, L… o 38, 40…). Usá la planilla modelo del panel.");
@@ -422,6 +419,99 @@ public class ImportacionService {
         }
         if (filas.isEmpty()) throw new ReglaNegocioException("La planilla no tiene filas con datos debajo de los encabezados.");
         return filas;
+    }
+
+    /** Grupo prenda+color que se va armando al leer una fila por talle. */
+    private static final class Grupo {
+        final int numero; final String nombre; final String color; String categoria; Long precio;
+        final Map<String, Integer> stock = new LinkedHashMap<>(); final List<String> errores = new ArrayList<>();
+        Grupo(int numero, String nombre, String color, String categoria) { this.numero = numero; this.nombre = nombre; this.color = color; this.categoria = categoria; }
+    }
+
+    private List<Fila> interpretarPorTalle(List<List<String>> tabla, int filaCab, Map<String, Integer> col, Set<String> tallesValidos) {
+        Map<String, Grupo> grupos = new LinkedHashMap<>();
+        String nombreActual = null, categoriaActual = null, colorActual = null;
+        for (int i = filaCab + 1; i < tabla.size(); i++) {
+            List<String> r = tabla.get(i);
+            if (r.stream().allMatch(String::isBlank)) continue;
+            String n = celda(r, col.get("nombre"));
+            if (n != null) { nombreActual = lindo(n); categoriaActual = null; colorActual = null; }
+            String cat = celda(r, col.get("categoria"));
+            if (cat != null) categoriaActual = cat;
+            String c = celda(r, col.get("color"));
+            if (c != null) colorActual = lindo(c);
+            if (nombreActual == null || colorActual == null) continue;
+            String categoria = categoriaActual != null ? categoriaActual : inferirCategoria(nombreActual);
+            final int numero = i + 1; final String nom = nombreActual, colr = colorActual;
+            Grupo g = grupos.computeIfAbsent(clave(nom) + "|" + clave(colr), k -> new Grupo(numero, nom, colr, categoria));
+            if (grupos.size() > MAX_FILAS) throw new ReglaNegocioException("La planilla tiene demasiadas prendas. Dividila en partes.");
+
+            String precioTxt = celda(r, col.get("precio"));
+            if (precioTxt != null && g.precio == null) {
+                try { Long p = pesos(precioTxt); if (p != null && p > 0) g.precio = p; } catch (NumberFormatException e) { g.errores.add("Precio inválido en fila " + numero); }
+            }
+            String t = celda(r, col.get("talle"));
+            String st = celda(r, col.get("stock"));
+            if (t == null && st == null) continue;
+            boolean sinStockTalle = t != null && normalizar(t).startsWith("sin stock");
+            if (sinStockTalle) continue;
+            boolean esAccesorio = "accesorios".equals(normalizar(categoria));
+            String talle;
+            Integer cantidad = null;
+            if (t != null && t.matches("\\d+(\\.0+)?")) {
+                String num = t.replaceAll("\\.0+$", "");
+                if (tallesValidos.contains(num) && !(esAccesorio && !num.matches("8[05]|9[05]|10[05]"))) talle = num;
+                else { talle = "Único"; if (st == null) cantidad = Integer.parseInt(num); }
+            } else if (t == null) {
+                talle = esAccesorio ? "Único" : null;
+            } else {
+                talle = t.trim().toUpperCase(Locale.ROOT);
+                if (normalizar(talle).equals("unico") || normalizar(talle).equals("u")) talle = "Único";
+            }
+            if (talle == null) continue;
+            if (!tallesValidos.contains(talle)) { g.errores.add("Talle desconocido: " + t); continue; }
+            if (cantidad == null) {
+                if (st == null || normalizar(st).startsWith("sin")) cantidad = 0;
+                else try { cantidad = (int) Math.round(Double.parseDouble(st.replace(",", "."))); }
+                catch (NumberFormatException e) { g.errores.add("Stock inválido en fila " + numero + ": \"" + st + "\""); continue; }
+            }
+            if (cantidad < 0 || cantidad > 9999) { g.errores.add("Stock fuera de rango en fila " + numero); continue; }
+            g.stock.merge(talle, cantidad, Integer::sum);
+        }
+        List<Fila> filas = new ArrayList<>();
+        for (Grupo g : grupos.values()) {
+            filas.add(new Fila(g.numero, g.nombre, g.categoria, g.precio, null, g.color, null, null, g.stock,
+                    g.errores.isEmpty() ? null : String.join(" · ", g.errores)));
+        }
+        if (filas.isEmpty()) throw new ReglaNegocioException("La planilla no tiene filas con datos debajo de los encabezados.");
+        return filas;
+    }
+
+    /** Adivina la categoría por el nombre de la prenda ("CHOMBA ZARA" → Chombas). */
+    static String inferirCategoria(String nombre) {
+        String n = normalizar(nombre);
+        if (n.matches(".*\\b(chomba|polo)s?\\b.*")) return "Chombas";
+        if (n.matches(".*\\b(remera|musculosa|camiseta)s?\\b.*")) return "Remeras";
+        if (n.matches(".*\\b(buzo|hoodie|canguro|sweater|sueter)s?\\b.*")) return "Buzos";
+        if (n.matches(".*\\b(campera|chaleco|rompeviento|parka)s?\\b.*")) return "Camperas";
+        if (n.matches(".*\\b(camisa|camisas)\\b.*")) return "Camisas";
+        if (n.matches(".*\\b(bermuda|short)s?\\b.*")) return "Bermudas";
+        if (n.matches(".*\\b(pantalon|pantalones|jean|jeans|jogger|joggers|cargo)\\b.*")) return "Pantalones";
+        if (n.matches(".*\\b(gorra|gorro|billetera|cinto|cinturon|media|rinonera|bolso|mochila|lente|anteojo|accesorio|piluso|bandolera)s?\\b.*")) return "Accesorios";
+        return null;
+    }
+
+    /** "CHOMBA ZARA V3" → "Chomba Zara V3" (las siglas cortas como NBA o SKR quedan en mayúscula). */
+    static String lindo(String s) {
+        String t = s.trim().replaceAll("\\s+", " ");
+        if (!t.equals(t.toUpperCase(Locale.ROOT))) return t;
+        StringBuilder sb = new StringBuilder();
+        for (String w : t.split(" ")) {
+            if (sb.length() > 0) sb.append(' ');
+            boolean sigla = w.length() <= 3 && !Set.of("DE", "DEL", "LA", "EL", "Y", "CON", "SIN", "LOS", "LAS").contains(w);
+            sb.append(sigla ? w : w.charAt(0) + w.substring(1).toLowerCase(Locale.ROOT));
+        }
+        return sb.toString();
     }
 
     // ───────────────────────── Utilidades ─────────────────────────

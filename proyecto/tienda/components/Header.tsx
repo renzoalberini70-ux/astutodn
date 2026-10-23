@@ -12,7 +12,9 @@ const NAV = [
   { href: '/?categoria=chombas#catalogo', texto: 'Chombas' },
   { href: '/?categoria=buzos#catalogo', texto: 'Buzos' },
   { href: '/?categoria=camperas#catalogo', texto: 'Camperas' },
+  { href: '/?categoria=camisas#catalogo', texto: 'Camisas' },
   { href: '/?categoria=pantalones#catalogo', texto: 'Pantalones' },
+  { href: '/?categoria=bermudas#catalogo', texto: 'Bermudas' },
   { href: '/?categoria=accesorios#catalogo', texto: 'Accesorios' },
   { href: '/?oferta=1#catalogo', texto: 'Ofertas' },
 ];
