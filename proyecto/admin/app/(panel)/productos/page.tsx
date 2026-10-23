@@ -32,10 +32,7 @@ export default function Productos() {
       (filtro === 'todos' || (filtro === 'bajo' && p.estadoStock === 'ULTIMAS') || (filtro === 'sin' && p.stockTotal === 0) || (filtro === 'ocultos' && !p.visible)));
   }, [lista, q, filtro]);
 
-  const idsVisibles = visibles.map((p) => p.id);
-  const todosMarcados = idsVisibles.length > 0 && idsVisibles.every((id) => sel.has(id));
   const marcar = (id: number) => setSel((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const marcarTodos = () => setSel((s) => { const n = new Set(s); idsVisibles.forEach((id) => (todosMarcados ? n.delete(id) : n.add(id))); return n; });
 
   const borrarSeleccion = async () => {
     const ids = [...sel];
@@ -83,7 +80,7 @@ export default function Productos() {
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
             <tr className="etiqueta border-b border-chalk2 text-left opacity-70">
-              <th className="w-10 p-3"><input type="checkbox" checked={todosMarcados} onChange={marcarTodos} className="h-[18px] w-[18px] cursor-pointer accent-ink" aria-label="Seleccionar todos" /></th>
+              <th className="w-10 p-3" />
               <th className="p-3 font-medium">Producto</th><th className="p-3 font-medium">Categoría</th><th className="p-3 font-medium">Precio</th>
               <th className="p-3 font-medium">Stock</th><th className="p-3 font-medium">Ingreso</th><th className="p-3 font-medium">Visible</th><th className="p-3" />
             </tr>
