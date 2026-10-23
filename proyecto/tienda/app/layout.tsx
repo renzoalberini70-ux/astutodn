@@ -11,6 +11,7 @@ import CarritoDrawer from '@/components/CarritoDrawer';
 import Aviso from '@/components/Aviso';
 import VistaRapida from '@/components/VistaRapida';
 import Buscador from '@/components/Buscador';
+import Analytics from '@/components/Analytics';
 
 // Fuentes guardadas en el proyecto (no dependen de Google Fonts al publicar)
 const display = localFont({ src: './fonts/big-shoulders-display.woff2', weight: '600 900', variable: '--f-display', display: 'swap' });
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Aviso />
           <BotonWhatsapp />
         </Providers>
+        <Analytics />
       </body>
     </html>
   );
