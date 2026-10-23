@@ -101,7 +101,8 @@ export default function Importar() {
             </p>
           )}
           <div className="flex flex-wrap gap-2.5">
-            <Link href="/productos" className="btn-solid">Ver productos y stock</Link>
+            <Link href="/fotos" className="btn-solid">Cargar las fotos (carpeta)</Link>
+            <Link href="/productos" className="btn-ghost">Ver productos y stock</Link>
             <button onClick={reiniciar} className="btn-ghost">Importar otra planilla</button>
           </div>
         </section>
