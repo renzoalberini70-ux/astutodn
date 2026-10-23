@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { cambiarVisible, cargarLista } from '@/store/productosSlice';
+import { cambiarVisible, cargarLista, eliminarProducto } from '@/store/productosSlice';
 import { avisar } from '@/store/uiSlice';
 import { pesos } from '@/lib/formato';
 import type { Producto } from '@/lib/types';
@@ -20,6 +20,9 @@ export default function Productos() {
   const [q, setQ] = useState('');
   const [filtro, setFiltro] = useState<'todos' | 'bajo' | 'sin' | 'ocultos'>('todos');
 
+  const [sel, setSel] = useState<Set<number>>(new Set());
+  const [borrando, setBorrando] = useState(false);
+
   useEffect(() => { dispatch(cargarLista()); }, [dispatch]);
 
   const visibles = useMemo(() => {
@@ -28,6 +31,26 @@ export default function Productos() {
       (!n || (p.nombre + ' ' + p.categoria).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().includes(n)) &&
       (filtro === 'todos' || (filtro === 'bajo' && p.estadoStock === 'ULTIMAS') || (filtro === 'sin' && p.stockTotal === 0) || (filtro === 'ocultos' && !p.visible)));
   }, [lista, q, filtro]);
+
+  const idsVisibles = visibles.map((p) => p.id);
+  const todosMarcados = idsVisibles.length > 0 && idsVisibles.every((id) => sel.has(id));
+  const marcar = (id: number) => setSel((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const marcarTodos = () => setSel((s) => { const n = new Set(s); idsVisibles.forEach((id) => (todosMarcados ? n.delete(id) : n.add(id))); return n; });
+
+  const borrarSeleccion = async () => {
+    const ids = [...sel];
+    if (!ids.length) return;
+    if (!window.confirm(`¿Borrar ${ids.length} producto${ids.length > 1 ? 's' : ''}? Se eliminan con sus fotos y stock. No se puede deshacer.`)) return;
+    setBorrando(true);
+    let ok = 0; let fallo = '';
+    for (const id of ids) {
+      const r = await dispatch(eliminarProducto(id));
+      if (eliminarProducto.fulfilled.match(r)) ok++; else fallo = String(r.payload);
+    }
+    setBorrando(false);
+    setSel(new Set());
+    dispatch(avisar(fallo ? { texto: `Se borraron ${ok}. Error: ${fallo}`, tipo: 'error' } : { texto: `${ok} producto${ok > 1 ? 's' : ''} borrado${ok > 1 ? 's' : ''}` }));
+  };
 
   const alternar = async (p: Producto) => {
     const r = await dispatch(cambiarVisible({ id: p.id, visible: !p.visible }));
@@ -46,22 +69,33 @@ export default function Productos() {
           <button key={k} onClick={() => setFiltro(k)} className={`btn ${filtro === k ? 'border-ink bg-ink text-paper' : 'border-ink/25'}`}>{t}</button>
         ))}
       </div>
+      {sel.size > 0 && (
+        <div className="sticky top-2 z-20 flex flex-wrap items-center justify-between gap-3 border border-ink bg-ink px-4 py-3 text-paper">
+          <span className="text-sm"><b>{sel.size}</b> seleccionado{sel.size > 1 ? 's' : ''}</span>
+          <div className="flex gap-2">
+            <button onClick={() => setSel(new Set())} className="btn border-paper/40 text-paper">Cancelar</button>
+            <button onClick={borrarSeleccion} disabled={borrando} className="btn border-sale bg-sale text-paper">{borrando ? 'Borrando…' : 'Borrar seleccionados'}</button>
+          </div>
+        </div>
+      )}
       {estadoLista === 'error' && <p className="text-sale">{error}</p>}
       <div className="overflow-x-auto border border-chalk2 bg-white">
         <table className="w-full min-w-[720px] border-collapse text-sm">
           <thead>
             <tr className="etiqueta border-b border-chalk2 text-left opacity-70">
+              <th className="w-10 p-3"><input type="checkbox" checked={todosMarcados} onChange={marcarTodos} className="h-[18px] w-[18px] cursor-pointer accent-ink" aria-label="Seleccionar todos" /></th>
               <th className="p-3 font-medium">Producto</th><th className="p-3 font-medium">Categoría</th><th className="p-3 font-medium">Precio</th>
               <th className="p-3 font-medium">Stock</th><th className="p-3 font-medium">Ingreso</th><th className="p-3 font-medium">Visible</th><th className="p-3" />
             </tr>
           </thead>
           <tbody>
-            {estadoLista === 'cargando' && lista.length === 0 && <tr><td colSpan={7} className="p-6 text-center opacity-60">Cargando…</td></tr>}
-            {estadoLista === 'listo' && visibles.length === 0 && <tr><td colSpan={7} className="p-6 text-center opacity-60">No hay productos con ese filtro.</td></tr>}
+            {estadoLista === 'cargando' && lista.length === 0 && <tr><td colSpan={8} className="p-6 text-center opacity-60">Cargando…</td></tr>}
+            {estadoLista === 'listo' && visibles.length === 0 && <tr><td colSpan={8} className="p-6 text-center opacity-60">No hay productos con ese filtro.</td></tr>}
             {visibles.map((p) => {
               const f = p.colores[0]?.fotos[0];
               return (
-                <tr key={p.id} className={`border-b border-chalk2 last:border-0 hover:bg-paper ${p.visible ? '' : 'opacity-60'}`}>
+                <tr key={p.id} className={`border-b border-chalk2 last:border-0 hover:bg-paper ${sel.has(p.id) ? 'bg-paper' : ''} ${p.visible ? '' : 'opacity-60'}`}>
+                  <td className="p-3"><input type="checkbox" checked={sel.has(p.id)} onChange={() => marcar(p.id)} className="h-[18px] w-[18px] cursor-pointer accent-ink" aria-label={`Seleccionar ${p.nombre}`} /></td>
                   <td className="p-2.5">
                     <Link href={`/productos/${p.id}`} className="flex items-center gap-3">
                       {f ? <img src={f.url} alt="" className="h-[62px] w-12 object-cover" style={{ objectPosition: f.encuadre }} /> : <div className="grid h-[62px] w-12 place-items-center bg-chalk2 text-[10px]">Sin foto</div>}
