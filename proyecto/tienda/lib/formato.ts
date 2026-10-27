@@ -44,3 +44,12 @@ export const LEGAL = {
   diasCambio: Number(process.env.NEXT_PUBLIC_DIAS_CAMBIO || 30),
 };
 export const DEFENSA_CONSUMIDOR = 'https://www.argentina.gob.ar/defensadelconsumidor';
+
+/** Foto reducida desde el backend (480 = miniatura, 1080 = foto grande). Evita cargar originales de varios MB. */
+export const fotoTam = (url: string, w: 480 | 800 | 1080) => (url.startsWith('/api/fotos/') ? `${url}?w=${w}` : url);
+
+/** srcSet: el navegador elige el tamaño justo según la pantalla (retina = más grande, nítida). */
+export const fotoSet = (url: string, anchos: (480 | 800 | 1080)[], conOriginal = false) =>
+  url.startsWith('/api/fotos/')
+    ? [...anchos.map((w) => `${url}?w=${w} ${w}w`), ...(conOriginal ? [`${url} 1800w`] : [])].join(', ')
+    : undefined;

@@ -19,7 +19,7 @@ export default function BarraAnuncios() {
   ].filter(Boolean) as string[];
 
   const grupo = (oculto: boolean) => (
-    <ul className="cinta-pista flex shrink-0 items-center" aria-hidden={oculto || undefined}>
+    <ul className="flex shrink-0 items-center" aria-hidden={oculto || undefined}>
       {mensajes.map((m, i) => (
         <li key={i} className="flex items-center whitespace-nowrap">
           <span>{m}</span>
@@ -34,7 +34,7 @@ export default function BarraAnuncios() {
       {/* Fija (no sticky): en iPhone las animaciones dentro de elementos sticky se repintan a saltos */}
       <div className="cinta-barra fixed inset-x-0 top-0 z-50 flex h-9 items-center overflow-hidden bg-ink text-[11px] font-medium uppercase leading-none tracking-[.14em] text-paper sm:text-[12px]">
         <p className="sr-only">{mensajes.join('. ')}</p>
-        <div className="flex w-max" aria-hidden="true">
+        <div className="cinta-pista flex w-max" aria-hidden="true">
           {grupo(false)}
           {grupo(true)}
         </div>

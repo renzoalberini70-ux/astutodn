@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { abrirVista, cerrarBuscador } from '@/store/uiSlice';
 import { tiendaApi } from '@/lib/api';
 import { filtrosVacios } from '@/store/catalogoSlice';
-import { pesos, precioFinal } from '@/lib/formato';
+import { pesos, precioFinal, fotoTam } from '@/lib/formato';
 import type { Producto } from '@/lib/types';
 
 const SUGERENCIAS = ['buzo', 'campera', 'chomba', 'jean', 'bermuda'];
@@ -66,7 +66,7 @@ export default function Buscador() {
               return (
                 <button key={p.id} onClick={() => dispatch(abrirVista(p))} className="group flex flex-col gap-1.5 text-left">
                   <span className="block aspect-[3/4] w-full overflow-hidden bg-chalk2">
-                    {f && <img src={f.url} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" style={{ objectPosition: f.encuadre }} />}
+                    {f && <img src={fotoTam(f.url, 480)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" style={{ objectPosition: f.encuadre }} />}
                   </span>
                   <span className="text-sm font-semibold">{p.nombre}</span>
                   <span className="font-mono text-xs">{p.estadoStock === 'AGOTADO' ? 'Sin stock' : pesos(precioFinal(p))}</span>

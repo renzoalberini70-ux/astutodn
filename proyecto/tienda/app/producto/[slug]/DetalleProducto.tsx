@@ -8,7 +8,7 @@ import ComprarProducto from '@/components/ComprarProducto';
 import PrecioYPagos from '@/components/MediosPago';
 import EnvioYGarantias from '@/components/Envios';
 import Recomendados from '@/components/Recomendados';
-import { pesos } from '@/lib/formato';
+import { pesos, fotoTam, fotoSet } from '@/lib/formato';
 import type { ColorProducto } from '@/lib/types';
 
 export default function DetalleProducto({ slug }: { slug: string }) {
@@ -52,12 +52,12 @@ export default function DetalleProducto({ slug }: { slug: string }) {
               {fotos.length > 1 && fotos.map((f, i) => (
                 <button key={f.id} onClick={() => setFotoIdx(i)} aria-label={`Foto ${i + 1}`} aria-current={i === fotoIdx}
                   className={`aspect-[3/4] w-14 overflow-hidden transition-opacity md:w-auto ${i === fotoIdx ? 'opacity-100 outline outline-[1.5px] outline-offset-2 outline-ink' : 'opacity-50 hover:opacity-80'}`}>
-                  <img src={f.url} alt="" className="h-full w-full object-cover" style={{ objectPosition: f.encuadre }} />
+                  <img src={fotoTam(f.url, 480)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: f.encuadre }} />
                 </button>
               ))}
             </div>
             <div className={`order-1 aspect-[3/4] overflow-hidden bg-chalk2 md:order-2 ${fotos.length > 1 ? '' : 'md:col-span-2'}`}>
-              {foto && <img key={foto.id} src={foto.url} alt={`${p.nombre}, color ${color?.nombre ?? ''}`} className="h-full w-full animate-subir object-cover" style={{ objectPosition: foto.encuadre }} />}
+              {foto && <img key={foto.id} src={fotoTam(foto.url, 1080)} srcSet={fotoSet(foto.url, [1080], true)} sizes="(min-width: 1024px) 50vw, 360px" decoding="async" alt={`${p.nombre}, color ${color?.nombre ?? ''}`} className="h-full w-full animate-subir object-cover" style={{ objectPosition: foto.encuadre }} />}
             </div>
           </div>
 

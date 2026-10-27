@@ -83,10 +83,10 @@ public class FotoService {
     }
 
     /** Tamaños de miniatura permitidos (ancho en px). El catálogo pide la chica: carga y dibuja mucho más rápido. */
-    private static final int[] ANCHOS = {480, 800};
+    private static final int[] ANCHOS = {480, 800, 1080};
     private final java.util.Map<String, Archivo> miniaturas = java.util.Collections.synchronizedMap(
             new java.util.LinkedHashMap<>(256, 0.75f, true) {
-                @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, Archivo> e) { return size() > 600; }
+                @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, Archivo> e) { return size() > 350; }
             });
 
     /** Foto reescalada al ancho pedido (480 u 800); se guarda en memoria para no recalcularla. */
@@ -103,7 +103,7 @@ public class FotoService {
             BufferedImage img = ImageIO.read(new ByteArrayInputStream(original.get().datos()));
             if (img == null || img.getWidth() <= w) return original;
             int ladoMax = (int) Math.round((double) w * Math.max(img.getWidth(), img.getHeight()) / img.getWidth());
-            Archivo chico = new Archivo(aJpeg(reescalar(aRgb(img), ladoMax), 0.82f), "image/jpeg");
+            Archivo chico = new Archivo(aJpeg(reescalar(aRgb(img), ladoMax), 0.9f), "image/jpeg");
             miniaturas.put(clave, chico);
             return Optional.of(chico);
         } catch (IOException e) {

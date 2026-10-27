@@ -85,7 +85,7 @@ body[data-tono='sand'] { --bg: #D3C5AE; --fg: #121110; }
 /* Cinta de anuncios: cada grupo se anima solo (capas más chicas = más fluido en celulares) */
 .cinta-barra { transform: translate3d(0,0,0); contain: layout paint; }
 .cinta-pista { animation: cinta-pista 26s linear infinite; will-change: transform; backface-visibility: hidden; }
-@keyframes cinta-pista { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-100%, 0, 0); } }
+@keyframes cinta-pista { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @media (hover: hover) { .cinta-barra:hover .cinta-pista { animation-play-state: paused; } }
 
 /* Botón de WhatsApp: ondas que salen del círculo y se desvanecen */

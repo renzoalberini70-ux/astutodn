@@ -7,7 +7,7 @@ import { cerrarVista } from '@/store/uiSlice';
 import ComprarProducto from './ComprarProducto';
 import PrecioYPagos from '@/components/MediosPago';
 import EnvioYGarantias from '@/components/Envios';
-import { pesos } from '@/lib/formato';
+import { pesos, fotoTam, fotoSet } from '@/lib/formato';
 import type { ColorProducto } from '@/lib/types';
 
 /** Vista rápida de un producto sin salir de la página (como el modal de la demo). */
@@ -41,12 +41,12 @@ export default function VistaRapida() {
               {fotos.length > 1 && fotos.map((f, i) => (
                 <button key={f.id} onClick={() => setFoto(i)} aria-label={`Foto ${i + 1}`} aria-current={i === foto}
                   className={`aspect-[3/4] w-14 overflow-hidden md:w-auto ${i === foto ? 'outline outline-[1.5px] outline-offset-2 outline-ink' : 'opacity-55'}`}>
-                  <img src={f.url} alt="" className="h-full w-full object-cover" style={{ objectPosition: f.encuadre }} />
+                  <img src={fotoTam(f.url, 480)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" style={{ objectPosition: f.encuadre }} />
                 </button>
               ))}
             </div>
             <div className={`order-1 aspect-[4/5] overflow-hidden md:order-2 md:aspect-[3/4] ${fotos.length > 1 ? '' : 'md:col-span-2'}`}>
-              {actual && <img key={actual.id} src={actual.url} alt={`${p.nombre}, color ${color?.nombre}`} className="h-full w-full animate-subir object-cover" style={{ objectPosition: actual.encuadre }} />}
+              {actual && <img key={actual.id} src={fotoTam(actual.url, 1080)} srcSet={fotoSet(actual.url, [1080], true)} sizes="(min-width: 1024px) 50vw, 360px" decoding="async" alt={`${p.nombre}, color ${color?.nombre}`} className="h-full w-full animate-subir object-cover" style={{ objectPosition: actual.encuadre }} />}
             </div>
           </div>
           <div className="relative flex flex-col gap-5 p-6 md:p-10">

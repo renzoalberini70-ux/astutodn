@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import type { Producto } from '@/lib/types';
-import { colorInicial, pesos } from '@/lib/formato';
+import { colorInicial, pesos, fotoSet } from '@/lib/formato';
 import { useTransferencia } from '@/components/MediosPago';
 
 /** Versión liviana de la foto (480 px) para la grilla: carga y scrollea mucho más fluido. */
@@ -22,11 +22,11 @@ export default function TarjetaProducto({ p, indice = 0 }: { p: Producto; indice
       <div className="tarjeta-img relative aspect-[3/4] overflow-hidden bg-chalk2">
         <Link prefetch={false} href={`/producto/${p.slug}`} className="absolute inset-0 block" aria-label={`Ver ${p.nombre}`}>
           {foto && (
-            <img src={miniatura(foto.url)} alt={`${p.nombre}, color ${color?.nombre}`} loading="lazy" decoding="async" style={{ objectPosition: foto.encuadre }}
+            <img src={miniatura(foto.url)} srcSet={fotoSet(foto.url, [480, 800, 1080])} sizes="(min-width: 1024px) 25vw, 50vw" alt={`${p.nombre}, color ${color?.nombre}`} loading="lazy" decoding="async" style={{ objectPosition: foto.encuadre }}
               className={`absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-suave group-hover:scale-[1.045] ${agotado ? 'opacity-60 grayscale' : ''}`} />
           )}
           {foto2 && !agotado && (
-            <img src={miniatura(foto2.url)} alt="" loading="lazy" decoding="async" style={{ objectPosition: foto2.encuadre }}
+            <img src={miniatura(foto2.url)} srcSet={fotoSet(foto2.url, [480, 800, 1080])} sizes="(min-width: 1024px) 25vw, 50vw" alt="" loading="lazy" decoding="async" style={{ objectPosition: foto2.encuadre }}
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           )}
         </Link>
