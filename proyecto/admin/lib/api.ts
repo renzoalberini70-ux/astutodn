@@ -49,12 +49,24 @@ export const adminApi = {
   visible: (id: number, visible: boolean) => api.patch<Producto>(`/admin/productos/${id}/visible`, { visible }).then((r) => r.data),
   eliminar: (id: number) => api.delete(`/admin/productos/${id}`),
   stock: (colorId: number, stock: Record<string, number>) => api.put<Producto>(`/admin/colores/${colorId}/stock`, { stock }).then((r) => r.data),
-  subirFotos: (colorId: number, archivos: File[], onProgreso?: (pct: number) => void) => {
-    const fd = new FormData();
-    archivos.forEach((a) => fd.append('archivos', a));
-    return api.post<Foto[]>(`/admin/colores/${colorId}/fotos`, fd, {
-      onUploadProgress: (e) => onProgreso?.(e.total ? Math.round((e.loaded / e.total) * 100) : 0),
-    }).then((r) => r.data);
+  /**
+   * Sube las fotos de a una y achicadas en el mismo celular/compu (máx. 1800 px, JPEG 90%).
+   * Las fotos de iPhone pesan 3-6 MB y entre el panel y el servidor está Netlify, que corta
+   * los envíos de más de ~6 MB ("No hay conexión con el servidor"). Así cada envío pesa ~0,5 MB.
+   */
+  subirFotos: async (colorId: number, archivos: File[], onProgreso?: (pct: number) => void) => {
+    const subidas: Foto[] = [];
+    for (let i = 0; i < archivos.length; i++) {
+      const archivo = await achicarFoto(archivos[i]);
+      const fd = new FormData();
+      fd.append('archivos', archivo);
+      const r = await api.post<Foto[]>(`/admin/colores/${colorId}/fotos`, fd, {
+        onUploadProgress: (e) => onProgreso?.(Math.round(((i + (e.total ? e.loaded / e.total : 0)) / archivos.length) * 100)),
+      });
+      subidas.push(...r.data);
+    }
+    onProgreso?.(100);
+    return subidas;
   },
   ordenarFotos: (colorId: number, ids: number[]) => api.put(`/admin/colores/${colorId}/fotos/orden`, { ids }),
   eliminarFoto: (id: number) => api.delete(`/admin/fotos/${id}`),
@@ -72,3 +84,34 @@ export const adminApi = {
   estadoArrepentimiento: (id: number, estado: EstadoArrepentimiento) => api.patch(`/admin/arrepentimientos/${id}`, { estado }),
   estadoPedido: (id: number, estado: EstadoPedido) => api.patch(`/admin/pedidos/${id}/estado`, { estado }),
 };
+
+/** Achica una foto en el navegador (lado mayor 1800 px, JPEG 90%). Si algo falla, devuelve la original. */
+export async function achicarFoto(f: File, ladoMax = 1800, calidad = 0.9): Promise<File> {
+  if (typeof window === 'undefined' || !f.type.startsWith('image/') || f.type === 'image/gif') return f;
+  try {
+    const url = URL.createObjectURL(f);
+    const img = await new Promise<HTMLImageElement>((ok, mal) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = mal;
+      i.src = url;
+    });
+    const escala = Math.min(1, ladoMax / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.round(img.naturalWidth * escala), h = Math.round(img.naturalHeight * escala);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { URL.revokeObjectURL(url); return f; }
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    const blob = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, 'image/jpeg', calidad));
+    canvas.width = canvas.height = 0; // libera memoria (importante en iPhone)
+    if (!blob) return f;
+    // Si la original ya era chica y liviana, se queda la original
+    if (escala === 1 && blob.size >= f.size && f.type === 'image/jpeg') return f;
+    return new File([blob], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+  } catch {
+    return f;
+  }
+}
