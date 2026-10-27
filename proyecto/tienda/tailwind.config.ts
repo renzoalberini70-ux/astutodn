@@ -29,8 +29,8 @@ const config: Config = {
         cinta: { to: { transform: 'translateX(-50%)' } },
       },
       animation: {
-        subir: 'subir .8s cubic-bezier(.2,.7,.1,1) both',
-        revelar: 'revelar 1.3s cubic-bezier(.2,.7,.1,1) both',
+        subir: 'subir .8s cubic-bezier(.2,.7,.1,1) backwards',
+        revelar: 'revelar 1.3s cubic-bezier(.2,.7,.1,1) backwards',
         cinta: 'cinta 55s linear infinite',
       },
     },

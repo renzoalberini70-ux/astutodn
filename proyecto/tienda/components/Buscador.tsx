@@ -59,9 +59,9 @@ export default function Buscador() {
             {SUGERENCIAS.map((s) => <button key={s} className="chip" onClick={() => { setQ(s); input.current?.focus(); }}>{s}</button>)}
           </div>
           <div className="mt-6 grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
-            {todos === null && Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse bg-chalk2" />)}
+            {abierto && todos === null && Array.from({ length: 6 }, (_, i) => <div key={i} className="aspect-[3/4] animate-pulse bg-chalk2" />)}
             {todos && resultados.length === 0 && <p className="col-span-full m-0">Sin resultados para “{q}”. Probá con “buzo” o “jean”.</p>}
-            {resultados.map((p) => {
+            {abierto && resultados.map((p) => {
               const f = p.colores[0]?.fotos[0];
               return (
                 <button key={p.id} onClick={() => dispatch(abrirVista(p))} className="group flex flex-col gap-1.5 text-left">

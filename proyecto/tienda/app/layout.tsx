@@ -6,6 +6,7 @@ import Header from '@/components/Header';
 import BarraAnuncios from '@/components/BarraAnuncios';
 import ArribaAlRecargar from '@/components/ArribaAlRecargar';
 import BotonWhatsapp from '@/components/BotonWhatsapp';
+import Reanimar from '@/components/Reanimar';
 import Footer from '@/components/Footer';
 import CarritoDrawer from '@/components/CarritoDrawer';
 import Aviso from '@/components/Aviso';
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Providers>
           <ArribaAlRecargar />
-          <BarraAnuncios />
+          <Reanimar><BarraAnuncios /></Reanimar>
           <Header />
           <main>{children}</main>
           <Footer />
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <VistaRapida />
           <Buscador />
           <Aviso />
-          <BotonWhatsapp />
+          <Reanimar><BotonWhatsapp /></Reanimar>
         </Providers>
         <Analytics />
       </body>

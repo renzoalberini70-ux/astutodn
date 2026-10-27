@@ -423,7 +423,7 @@ public class ImportacionService {
 
     /** Grupo prenda+color que se va armando al leer una fila por talle. */
     private static final class Grupo {
-        final int numero; final String nombre; final String color; String categoria; Long precio;
+        final int numero; final String nombre; final String color; String categoria; Long precio; String descripcion;
         final Map<String, Integer> stock = new LinkedHashMap<>(); final List<String> errores = new ArrayList<>();
         Grupo(int numero, String nombre, String color, String categoria) { this.numero = numero; this.nombre = nombre; this.color = color; this.categoria = categoria; }
     }
@@ -450,6 +450,8 @@ public class ImportacionService {
             if (precioTxt != null && g.precio == null) {
                 try { Long p = pesos(precioTxt); if (p != null && p > 0) g.precio = p; } catch (NumberFormatException e) { g.errores.add("Precio inválido en fila " + numero); }
             }
+            String desc = celda(r, col.get("descripcion"));
+            if (desc != null && g.descripcion == null) g.descripcion = desc.length() > 2000 ? desc.substring(0, 2000) : desc;
             String t = celda(r, col.get("talle"));
             String st = celda(r, col.get("stock"));
             if (t == null && st == null) continue;
@@ -480,7 +482,7 @@ public class ImportacionService {
         }
         List<Fila> filas = new ArrayList<>();
         for (Grupo g : grupos.values()) {
-            filas.add(new Fila(g.numero, g.nombre, g.categoria, g.precio, null, g.color, null, null, g.stock,
+            filas.add(new Fila(g.numero, g.nombre, g.categoria, g.precio, null, g.color, null, g.descripcion, g.stock,
                     g.errores.isEmpty() ? null : String.join(" · ", g.errores)));
         }
         if (filas.isEmpty()) throw new ReglaNegocioException("La planilla no tiene filas con datos debajo de los encabezados.");

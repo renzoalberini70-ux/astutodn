@@ -37,9 +37,9 @@ body[data-tono='sand'] { --bg: #D3C5AE; --fg: #121110; }
 .borde-fondo { border-color: var(--bg); transition: border-color .9s; }
 
 .masthead { font-family: var(--f-display), Impact, sans-serif; font-weight: 900; font-size: clamp(70px, 22.6vw, 330px); line-height: .8; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; display: flex; justify-content: space-between; margin: 0; }
-.masthead span { display: inline-block; animation: letra 1.1s cubic-bezier(.2,.7,.1,1) both; }
+.masthead span { display: inline-block; animation: letra 1.1s cubic-bezier(.2,.7,.1,1) backwards; }
 @keyframes letra { from { transform: translateY(60%); clip-path: inset(0 0 100% 0); } to { transform: none; clip-path: inset(0 0 -10% 0); } }
-.palabra { display: inline-block; animation: letra 1s cubic-bezier(.2,.7,.1,1) both; }
+.palabra { display: inline-block; animation: letra 1s cubic-bezier(.2,.7,.1,1) backwards; }
 
 .rv { transition: transform 1s cubic-bezier(.2,.7,.1,1), opacity 1s cubic-bezier(.2,.7,.1,1), clip-path 1.2s cubic-bezier(.2,.7,.1,1); }
 .rv.pre { transform: translateY(48px); opacity: 0; }
