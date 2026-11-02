@@ -1,10 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 import { DEFENSA_CONSUMIDOR, HORARIOS, INSTAGRAM, LOCAL, LOCAL_MAPA, WHATSAPP } from '@/lib/formato';
 import { Insignias } from '@/components/MediosPago';
 import { LogosEnvio } from '@/components/Envios';
 import CreditoSoftech from '@/components/CreditoSoftech';
+import { useAjustes, visible } from '@/components/useAjustes';
 
 export default function Footer() {
+  const ajustes = useAjustes();
   return (
     <footer className="bg-ink pb-28 pt-16 sm:pb-32 text-[#ECE8E1]">
       <div className="wrap">
@@ -12,7 +16,7 @@ export default function Footer() {
           <div>
             <h4 className="etiqueta mb-3.5 opacity-60">Tienda</h4>
             <ul className="flex flex-col gap-2">
-              {['remeras', 'chombas', 'camisas', 'buzos', 'camperas', 'pantalones', 'bermudas', 'accesorios'].map((c) => (
+              {['remeras', 'chombas', 'camisas', 'buzos', 'camperas', 'pantalones', 'bermudas', 'accesorios'].filter((c) => visible(ajustes, c)).map((c) => (
                 <li key={c}><Link href={`/?categoria=${c}#catalogo`} className="capitalize underline decoration-[#ECE8E1]/40 decoration-1 underline-offset-[5px] transition-colors hover:decoration-[#ECE8E1]">{c}</Link></li>
               ))}
             </ul>

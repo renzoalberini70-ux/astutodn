@@ -1,5 +1,6 @@
 'use client';
 
+import { useAjustes, visible } from '@/components/useAjustes';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -13,6 +14,7 @@ export default function Catalogo({ embebido = false }: { embebido?: boolean }) {
   const dispatch = useAppDispatch();
   const params = useSearchParams();
   const { categorias, productos, estado, error, filtros } = useAppSelector((s) => s.catalogo);
+  const ajustes = useAjustes();
   const [texto, setTexto] = useState(filtros.q);
   const listo = useRef(false);
   const seccion = useRef<HTMLElement>(null);
@@ -89,7 +91,7 @@ export default function Catalogo({ embebido = false }: { embebido?: boolean }) {
           </div>
           <div className="flex gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none]" role="group" aria-label="Categorías">
             <button className="chip" aria-pressed={!filtros.categoria && !filtros.oferta} onClick={() => dispatch(setFiltros({ categoria: '', oferta: false }))}>Todo</button>
-            {categorias.map((c) => (
+            {categorias.filter((c) => visible(ajustes, c.slug)).map((c) => (
               <button key={c.id} className="chip" aria-pressed={filtros.categoria === c.slug && !filtros.oferta} onClick={() => dispatch(setFiltros({ categoria: c.slug, oferta: false }))}>{c.nombre}</button>
             ))}
             <button className="chip ml-2" aria-pressed={filtros.oferta} onClick={() => dispatch(setFiltros(filtros.oferta ? { oferta: false } : { oferta: true, categoria: '' }))}>% Ofertas</button>
@@ -113,7 +115,7 @@ export default function Catalogo({ embebido = false }: { embebido?: boolean }) {
               : productos.flatMap((p, i) => {
                   const tarjeta = <TarjetaProducto key={p.id} p={p} indice={i} />;
                   // Bloque editorial como en la demo, solo con el catálogo completo sin filtros
-                  if (i === 6 && !hayFiltros && productos.length > 8) {
+                  if (i === 6 && !hayFiltros && productos.length > 8 && ajustes?.bannerCombo !== false) {
                     return [
                       <div key="combo" className="col-span-2 flex animate-subir flex-col justify-between gap-6 bg-ink p-[clamp(24px,3vw,44px)] text-paper">
                         <q className="titulo text-[clamp(36px,4.4vw,72px)] [quotes:none]">Remera + bermuda = combo ganador</q>

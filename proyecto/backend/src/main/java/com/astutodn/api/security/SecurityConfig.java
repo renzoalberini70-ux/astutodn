@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/categorias", "/api/productos", "/api/productos/**", "/api/fotos/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/pedidos", "/api/pagos/webhook", "/api/arrepentimiento").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/pedidos/*", "/api/pagos/transferencia", "/api/envios", "/api/envios/config").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/pedidos/*", "/api/pagos/transferencia", "/api/envios", "/api/envios/config", "/api/ajustes").permitAll()
                 .requestMatchers("/api/admin/**", "/api/auth/me").hasRole("ADMIN")
                 .anyRequest().denyAll())
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

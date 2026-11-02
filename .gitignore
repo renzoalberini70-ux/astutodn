@@ -12,3 +12,5 @@ target/
 *.log
 secretos.bat
 /fotos-gorras/
+/catalogo-nuevo/
+/_tmp_resto.zip

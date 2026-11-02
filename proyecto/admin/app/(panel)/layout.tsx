@@ -14,6 +14,7 @@ const LINKS = [
   { href: '/productos/nuevo', texto: '+ Nuevo producto' },
   { href: '/importar', texto: 'Importar stock' },
   { href: '/fotos', texto: 'Fotos masivas' },
+  { href: '/secciones', texto: 'Secciones' },
   { href: '/arrepentimientos', texto: 'Arrepentimientos' },
 ];
 

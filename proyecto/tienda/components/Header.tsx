@@ -1,5 +1,6 @@
 'use client';
 
+import { useAjustes, visible } from '@/components/useAjustes';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -20,6 +21,8 @@ const NAV = [
 ];
 
 export default function Header() {
+  const ajustes = useAjustes();
+  const nav = NAV.filter((n) => { const m = n.href.match(/categoria=([a-z0-9-]+)/); return !m || visible(ajustes, m[1]); });
   const dispatch = useAppDispatch();
   const cantidad = useAppSelector(selectCantidadCarrito);
   const menu = useAppSelector((s) => s.ui.menuAbierto);
@@ -48,7 +51,7 @@ export default function Header() {
             <small className="etiqueta mt-0.5 block text-[9px] tracking-[.3em] opacity-60">Astuto Urbano</small>
           </Link>
           <nav className="ml-auto hidden gap-7 lg:flex" aria-label="Principal">
-            {NAV.map((n) => (
+            {nav.map((n) => (
               <Link key={n.href} href={n.href} className="group relative py-1.5 text-sm font-semibold no-underline">
                 {n.texto}
                 <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-right scale-x-0 bg-current transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100" />
@@ -78,7 +81,7 @@ export default function Header() {
           </button>
         </div>
         <nav className="mt-6 flex flex-col border-t border-white/15" aria-label="Menú móvil">
-          {[{ href: '/#catalogo', texto: 'Todo' }, ...NAV].map((n, i) => (
+          {[{ href: '/#catalogo', texto: 'Todo' }, ...nav].map((n, i) => (
             <Link key={n.href} href={n.href} onClick={() => dispatch(alternarMenu(false))}
               style={{ transitionDelay: menu ? `${120 + i * 45}ms` : '0ms' }}
               className={`group flex items-center justify-between border-b border-white/15 py-[clamp(12px,2.2vh,18px)] no-underline transition-all duration-500 ease-suave ${menu ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}>
